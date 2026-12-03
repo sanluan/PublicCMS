@@ -18,6 +18,7 @@
             <artifactId>lucene-analysis-smartcn</artifactId>
         </dependency>
         <!-- https://mvnrepository.com/artifact/org.lionsoul/ip2region -->
+        <!--  3.3.8 for Java 11 -->
         <dependency>
             <groupId>org.lionsoul</groupId>
             <artifactId>ip2region</artifactId>

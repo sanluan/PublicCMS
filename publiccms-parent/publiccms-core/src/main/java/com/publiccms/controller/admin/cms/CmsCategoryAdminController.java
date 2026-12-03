@@ -112,7 +112,7 @@ public class CmsCategoryAdminController {
                 return CommonConstants.TEMPLATE_ERROR;
             }
         }
-        service.saveTagAndAttribute(site.getId(), site.getSitePath(), entity, oldEntity, admin.getId(), attribute,
+        entity = service.saveTagAndAttribute(site.getId(), site.getSitePath(), entity, oldEntity, admin.getId(), attribute,
                 modelComponent.getCategoryType(site.getId(), entity.getTypeId()), categoryParameters);
         logOperateService.save(new LogOperate(site.getId(), admin.getId(), admin.getDeptId(), LogLoginService.CHANNEL_WEB_MANAGER,
                 operate, RequestUtils.getIpAddress(request), CommonUtils.now(), JsonUtils.getString(entity)));
