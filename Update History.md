@@ -1,3 +1,18 @@
+## 202608.b
+
+new feature:
+1. add multiple to file,image,video,privatefile,privateimage,privatevideo
+1. add diy module name modify
+1. add cache clear after config data save
+
+bug fixed:
+
+1. category modify
+1. quote content
+1. URL security upgrade
+1. Unauthorized data access(Found by Ya0H4cker <1464519385@qq.com>)
+1. https://github.com/sanluan/PublicCMS/security/advisories/GHSA-rgv3-m89g-4hqp
+
 ## 202608.a
 
 new feature:
