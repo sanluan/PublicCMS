@@ -60,7 +60,8 @@ subprojects {
         // 3.12 for Java 17+
         ehcacheVersion = "3.11.1"
         // http://mvnrepository.com/artifact/org.mybatis/mybatis
-        mybatisVersion = "3.6.0"
+        // 3.6 for Java 11+ 
+        mybatisVersion = "3.5.19"
         // http://mvnrepository.com/artifact/org.mybatis/mybatis-spring
         // 3.0 for Java 17+
         mybatisSpringVersion = "2.1.2"

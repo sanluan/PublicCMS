@@ -51,7 +51,8 @@
         <!-- 6.1,7,8 for jakarta -->
         <version.hibernateValidator>6.0.23.Final</version.hibernateValidator>
         <!-- http://mvnrepository.com/artifact/org.mybatis/mybatis -->
-        <version.mybatis>3.6.0</version.mybatis>
+        <!-- 3.6 for Java 11+ -->
+        <version.mybatis>3.5.19</version.mybatis>
         <!-- http://mvnrepository.com/artifact/org.mybatis/mybatis-spring -->
         <!-- 3.0 for Java 17+ -->
         <version.mybatisSpring>2.1.2</version.mybatisSpring>

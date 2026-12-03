@@ -76,8 +76,9 @@ public class CmsCategoryService extends BaseService<CmsCategory> {
      * @param attribute
      * @param categoryType
      * @param categoryParameters
+     * @return 
      */
-    public void saveTagAndAttribute(short siteId, String sitePath, CmsCategory entity, CmsCategory oldEntity, Long userId,
+    public CmsCategory saveTagAndAttribute(short siteId, String sitePath, CmsCategory entity, CmsCategory oldEntity, Long userId,
             CmsCategoryAttribute attribute, CmsCategoryType categoryType, CmsCategoryParameters categoryParameters) {
         if (null != entity.getId()) {
             entity.setParentIds(getParentIds(entity.getSiteId(), entity.getParentId(), false));
@@ -125,6 +126,7 @@ public class CmsCategoryService extends BaseService<CmsCategory> {
         saveEditorHistory(attributeService.getEntity(entity.getId()), siteId, entity.getId(), entity.getLang(), userId,
                 categoryType, categoryParameters.getExtendData());// 保存编辑器字段历史记录
         attributeService.updateAttribute(entity.getId(), attribute);
+        return entity;
     }
 
     public void copy(short siteId, CmsCategory entity, CmsCategory copy) {
