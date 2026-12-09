@@ -6,7 +6,7 @@ which versions are currently being supported with security updates.
 
 | Version | Supported          |
 | ------- | ------------------ |
-|V5-develop| :white_check_mark: |
+|V6-develop| :white_check_mark: |
 | V4.0-develop | :white_check_mark: |
 | V6 | :white_check_mark: |
 | V5 | :white_check_mark: |
