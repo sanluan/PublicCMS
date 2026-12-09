@@ -16,11 +16,11 @@
         <module>publiccms-oss</module>
     </modules>
     <properties>
-        <java.version>21</java.version>
+        <java.version>17</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
-        <version.publiccms>V6.202608.b</version.publiccms>
+        <version.publiccms>V5.202608.b</version.publiccms>
         <!-- https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
         <version.servlet>6.1.0</version.servlet>
         <!-- http://mvnrepository.com/artifact/org.springframework/spring-core -->
@@ -58,7 +58,8 @@
         <!-- http://mvnrepository.com/artifact/org.freemarker/freemarker -->
         <version.freemarker>2.3.35</version.freemarker>
         <!-- https://mvnrepository.com/artifact/org.apache.lucene/lucene-core -->
-        <version.lucene>10.6.0</version.lucene>
+        <!-- 10 for java 21 https://lucene.apache.org/core/10_0_0/SYSTEM_REQUIREMENTS.html -->
+        <version.lucene>9.12.3</version.lucene>
         <!-- http://mvnrepository.com/artifact/redis.clients/jedis -->
         <!-- https://github.com/redis/jedis -->
         <version.jedis>8.1.0</version.jedis>
@@ -243,7 +244,7 @@
             </dependency>
             <dependency>
                 <groupId>org.hibernate.search</groupId>
-                <artifactId>hibernate-search-backend-lucene-next</artifactId>
+                <artifactId>hibernate-search-backend-lucene</artifactId>
                 <version>${version.hibernateSearch}</version>
             </dependency>
             <dependency>

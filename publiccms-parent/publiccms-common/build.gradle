@@ -12,7 +12,7 @@ dependencies {
     implementation "org.springframework:spring-beans:${springVersion}"
 
     implementation "org.hibernate.search:hibernate-search-mapper-orm:${hibernateSearchVersion}"
-    implementation "org.hibernate.search:hibernate-search-backend-lucene-next:${hibernateSearchVersion}"
+    implementation "org.hibernate.search:hibernate-search-backend-lucene:${hibernateSearchVersion}"
     implementation ("org.hibernate.search:hibernate-search-backend-elasticsearch:${hibernateSearchVersion}") {
         exclude group:"commons-logging", module:"commons-logging"
     }
