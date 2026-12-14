@@ -39,7 +39,7 @@ a:hover{text-decoration:underline;}
 header{display:block;height:50px;line-height:50px;position:relative;}
 header a:hover{text-decoration:none;}
 main{overflow:hidden;position:relative;}
-footer{text-align:center;width:100%;line-height:24px;z-index:-1;font-size:12px;position:absolute;bottom:0px;}
+footer{text-align:center;width:100%;line-height:24px;font-size:12px;position:absolute;bottom:0px;}
 footer a{font-size:12px;}
 /* Menu */
 header .logo{float:left;width:190px;height:50px;text-align:center;}
