@@ -64,7 +64,7 @@ public class ControllerUtils {
             return true;
         } else if (url.contains("\r") || url.contains("\n")) {
             return true;
-        } else if (url.replace("\\", "/").contains(":") || url.replace("\\", "/").startsWith("//")) {
+        } else if (url.contains(":") || url.replace("\\", "/").startsWith("//")) {
             if (unSafe(url.replace("\\", "/"), site, contextPath)) {
                 if (CommonUtils.notEmpty(safeReturnUrl)) {
                     for (String safeUrlPrefix : StringUtils.split(safeReturnUrl, Constants.COMMA)) {
@@ -83,9 +83,11 @@ public class ControllerUtils {
     }
 
     private static boolean unSafe(String url, SysSite site, String contextPath) {
+        int index = url.indexOf(":");
         String fixedUrl = url.substring(url.indexOf(":") + 1);
         return !(url.startsWith(site.getDynamicPath()) || url.startsWith(site.getSitePath())
-                || fixedUrl.startsWith(site.getDynamicPath()) || fixedUrl.startsWith(site.getSitePath())
+                || (6 > index && (-1 == site.getDynamicPath().indexOf(":") && fixedUrl.startsWith(site.getDynamicPath())
+                        || -1 == site.getSitePath().indexOf(":") && fixedUrl.startsWith(site.getSitePath())))
                 || CommonUtils.notEmpty(contextPath) && url.startsWith(CommonUtils.joinString(contextPath, "/")));
     }
 

@@ -245,9 +245,15 @@ public class CmsContentService extends BaseService<CmsContent> {
         if (null == entity.getPublishDate()) {
             entity.setPublishDate(now);
         }
-        if (null != attribute.getText() && base64) {
-            attribute.setText(HtmlUtils.cleanUnsafeHtml(
-                    new String(VerificationUtils.base64Decode(attribute.getText()), StandardCharsets.UTF_8), site.getSitePath()));
+        if (null != attribute.getText()) {
+            if (base64) {
+                attribute.setText(HtmlUtils.cleanUnsafeHtml(
+                        new String(VerificationUtils.base64Decode(attribute.getText()), StandardCharsets.UTF_8),
+                        site.getSitePath()));
+            } else {
+                attribute.setText(HtmlUtils.cleanUnsafeHtml(attribute.getText(), site.getSitePath()));
+            }
+
         }
     }
 
@@ -647,7 +653,7 @@ public class CmsContentService extends BaseService<CmsContent> {
 
     /**
      * @param ids
-     * @param siteId 
+     * @param siteId
      * @param category
      */
     public void saveQuote(Serializable[] ids, short siteId, CmsCategory category) {
