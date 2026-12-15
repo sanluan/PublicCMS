@@ -17,7 +17,7 @@ dependencies {
     implementation "com.github.pagehelper:pagehelper:${pageHelperVersion}"
     
     implementation "jakarta.mail:jakarta.mail-api:${mailApiVersion}"
-    implementation "com.sun.mail:jakarta.mail:${mailVersion}"
+    implementation "org.eclipse.angus:angus-mail:${mailVersion}"
     implementation "com.github.therapi:therapi-runtime-javadoc:${therapiJavadocVersion}"
 
     annotationProcessor "com.github.therapi:therapi-runtime-javadoc-scribe:${therapiJavadocVersion}"
