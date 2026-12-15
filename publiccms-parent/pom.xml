@@ -117,8 +117,8 @@
         <version.annotation>3.0.0</version.annotation>
         <!-- https://mvnrepository.com/artifact/jakarta.mail/jakarta.mail-api -->
         <version.mailApi>2.1.5</version.mailApi>
-        <!-- https://mvnrepository.com/artifact/com.sun.mail/jakarta.mail -->
-        <version.mail>2.0.2</version.mail>
+        <!-- https://mvnrepository.com/artifact/org.eclipse.angus/angus-mail -->
+        <version.mail>2.0.5</version.mail>
         <!-- https://mvnrepository.com/artifact/org.glassfish.jaxb/jaxb-runtime -->
         <!-- 2 for ehcache -->
         <version.jaxb>2.3.1</version.jaxb>
@@ -503,8 +503,8 @@
                 <version>${version.jsoup}</version>
             </dependency>
             <dependency>
-                <groupId>com.sun.mail</groupId>
-                <artifactId>jakarta.mail</artifactId>
+                <groupId>org.eclipse.angus</groupId>
+                <artifactId>angus-mail</artifactId>
                 <version>${version.mail}</version>
             </dependency>
             <dependency>

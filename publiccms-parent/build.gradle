@@ -125,8 +125,8 @@ subprojects {
         annotationVersion = "3.0.0"
         // https://mvnrepository.com/artifact/jakarta.mail/jakarta.mail-api
         mailApiVersion = "2.1.5"
-        // https://mvnrepository.com/artifact/com.sun.mail/jakarta.mail
-        mailVersion = "2.0.2"
+        // https://mvnrepository.com/artifact/org.eclipse.angus/angus-mail
+        mailVersion = "2.0.5"
         // https://mvnrepository.com/artifact/org.glassfish.jaxb/jaxb-runtime
         // 2 for ehcache
         jaxbVersion = "2.3.9"
