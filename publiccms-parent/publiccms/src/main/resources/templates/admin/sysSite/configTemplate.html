@@ -39,8 +39,8 @@
 #<@t.page 'server_config.nginx_common_description'/>
 upstream cms {
     #<@t.page 'server_config.upstream'/>
-    ip_hash;
     server localhost:8080  weight=1;
+    sticky cookie up_cms_id path=/ httponly; #domain=.example.com secure
 }
 
 <@sys.domainList advanced=true siteId=siteId>
