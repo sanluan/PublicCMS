@@ -476,7 +476,7 @@ a.icon-move:hover{text-decoration:none}
 #calendar .hh .hh, #calendar .mm .mm, #calendar .ss .ss{display:block;}
 #calendar .tm .hh li, #calendar .tm .mm li, #calendar .tm .ss li{display:block;float:left;cursor:pointer;width:24px;line-height:26px;}
 
-.miscSortDrag dt{width:180px;position:sticky;z-index:999;top:5px;}
+.miscSortDrag dt{width:180px;position:absolute;z-index:999;top:5px;}
 .miscSortDrag dt fieldset .itemBox{max-height:360px;min-height:100px;overflow-y:auto;}
 .miscSortDrag dt .sortDragPlaceholder, .miscSortDrag dt .dragItem .close, .miscSortDrag dt .dragItem .ctl-label{display:none}
 .miscSortDrag dt .dragItem{border:1px solid #B8D0D6;height:24px;line-height:24px;overflow:hidden;padding:2px;margin:3px 0px;display:block;position:relative;cursor:move;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;}
