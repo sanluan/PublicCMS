@@ -1,5 +1,7 @@
 package com.publiccms.common.tools;
 
+import java.net.InetAddress;
+import java.net.URI;
 import java.util.Map;
 
 import jakarta.servlet.http.Cookie;
@@ -162,6 +164,28 @@ public class RequestUtils {
             cookie.setDomain(domain);
         }
         response.addCookie(cookie);
+    }
+
+    /**
+     * @param url
+     * @return is url safe
+     */
+    public static boolean isAllowedCatchUrl(String url) {
+        try {
+            URI uri = new URI(url);
+            String scheme = uri.getScheme();
+            if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme) || "ftp".equalsIgnoreCase(scheme)) {
+                String host = uri.getHost();
+                InetAddress address = InetAddress.getByName(host);
+                if (address.isLoopbackAddress() || address.isSiteLocalAddress() || address.isLinkLocalAddress()
+                        || address.isAnyLocalAddress()) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /**

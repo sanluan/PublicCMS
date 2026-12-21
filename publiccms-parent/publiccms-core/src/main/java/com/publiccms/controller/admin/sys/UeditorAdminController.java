@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.lang3.Strings;
 import org.apache.http.HttpEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
@@ -157,42 +158,48 @@ public class UeditorAdminController extends AbstractUeditorController {
         if (CommonUtils.notEmpty(files)) {
             List<Map<String, Object>> list = new ArrayList<>();
             for (String image : files) {
-                try (CloseableHttpClient httpclient = HttpClients.custom().setDefaultRequestConfig(Constants.defaultRequestConfig)
-                        .build()) {
-                    HttpGet httpget = new HttpGet(image);
-                    CloseableHttpResponse response = httpclient.execute(httpget);
-                    HttpEntity entity = response.getEntity();
-                    if (null != entity) {
-                        try (BufferedInputStream inputStream = new BufferedInputStream(entity.getContent())) {
-                            FileType fileType = FileTypeDetector.detectFileType(inputStream);
-                            String suffix = fileType.getCommonExtension();
-                            if (null != fileType.getMimeType() && fileType.getMimeType().startsWith("image/")
-                                    && CommonUtils.notEmpty(suffix)) {
-                                String fileName = CmsFileUtils.getUploadFileName(suffix);
-                                String filepath = siteComponent.getWebFilePath(site.getId(), fileName);
-                                CmsFileUtils.copyInputStreamToFile(inputStream, filepath);
-                                FileUploadResult uploadResult = CmsFileUtils.getFileSize(filepath, fileName, suffix);
-                                logUploadService
-                                        .save(new LogUpload(site.getId(), admin.getId(), LogLoginService.CHANNEL_WEB_MANAGER,
-                                                Constants.BLANK, false, CmsFileUtils.getFileType(suffix),
-                                                uploadResult.getFileSize(), uploadResult.getWidth(), uploadResult.getHeight(),
-                                                RequestUtils.getIpAddress(request), CommonUtils.now(), fileName));
-                                Map<String, Object> map = getResultMap();
-                                map.put("size", uploadResult.getFileSize());
-                                map.put("title", fileName);
-                                map.put("url", fileName);
-                                map.put("source", image);
-                                list.add(map);
-                            } else {
-                                Map<String, Object> map = getResultMap(false, "FAIL");
-                                map.put("source", image);
-                                list.add(map);
+                if (RequestUtils.isAllowedCatchUrl(image) || Strings.CS.startsWithAny(image, safeConfigComponent.getAllowUrls(site))) {
+                    try (CloseableHttpClient httpclient = HttpClients.custom()
+                            .setDefaultRequestConfig(Constants.defaultRequestConfig).build()) {
+                        HttpGet httpget = new HttpGet(image);
+                        CloseableHttpResponse response = httpclient.execute(httpget);
+                        HttpEntity entity = response.getEntity();
+                        if (null != entity) {
+                            try (BufferedInputStream inputStream = new BufferedInputStream(entity.getContent())) {
+                                FileType fileType = FileTypeDetector.detectFileType(inputStream);
+                                String suffix = fileType.getCommonExtension();
+                                if (null != fileType.getMimeType() && fileType.getMimeType().startsWith("image/")
+                                        && CommonUtils.notEmpty(suffix)) {
+                                    String fileName = CmsFileUtils.getUploadFileName(suffix);
+                                    String filepath = siteComponent.getWebFilePath(site.getId(), fileName);
+                                    CmsFileUtils.copyInputStreamToFile(inputStream, filepath);
+                                    FileUploadResult uploadResult = CmsFileUtils.getFileSize(filepath, fileName, suffix);
+                                    logUploadService
+                                            .save(new LogUpload(site.getId(), admin.getId(), LogLoginService.CHANNEL_WEB_MANAGER,
+                                                    Constants.BLANK, false, CmsFileUtils.getFileType(suffix),
+                                                    uploadResult.getFileSize(), uploadResult.getWidth(), uploadResult.getHeight(),
+                                                    RequestUtils.getIpAddress(request), CommonUtils.now(), fileName));
+                                    Map<String, Object> map = getResultMap();
+                                    map.put("size", uploadResult.getFileSize());
+                                    map.put("title", fileName);
+                                    map.put("url", fileName);
+                                    map.put("source", image);
+                                    list.add(map);
+                                } else {
+                                    Map<String, Object> map = getResultMap(false, "FAIL");
+                                    map.put("source", image);
+                                    list.add(map);
+                                }
                             }
+                            EntityUtils.consume(entity);
                         }
-                        EntityUtils.consume(entity);
+                    } catch (Exception e) {
+                        log.error(e.getMessage(), e);
+                        Map<String, Object> map = getResultMap(false, "FAIL");
+                        map.put("source", image);
+                        list.add(map);
                     }
-                } catch (Exception e) {
-                    log.error(e.getMessage(), e);
+                } else {
                     Map<String, Object> map = getResultMap(false, "FAIL");
                     map.put("source", image);
                     list.add(map);
