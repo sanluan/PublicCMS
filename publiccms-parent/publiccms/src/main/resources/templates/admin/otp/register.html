@@ -19,7 +19,7 @@
             </p>
             <p>
                 <i class="iconfont iconfont-page"></i>
-                <input type="text" name="secret" readonly="readonly" value="${secret}"/>
+                <input type="text" name="secret" readonly="readonly" value="${secret!}"/>
             </p>
             <p>
                 <i class="iconfont iconfont-key"></i>
@@ -36,7 +36,7 @@
 <#if bindURI?has_content>
 <script src="${base}/resource/plugins/jquery/jquery.qrcode.min.js"></script>
 <script>
-$('.qrcode').qrcode({width: 200,height: 200,text: "${bindURI?no_esc}"});
+$('.qrcode').qrcode({width: 200,height: 200,text: "${(bindURI?no_esc)!}"});
 $('input[name=code]').focus();
 $('input[name=secret]').on("click",function(){
     navigator.clipboard.writeText($(this).val());

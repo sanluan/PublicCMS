@@ -26,6 +26,24 @@ public class SysUserSettingService extends BaseService<SysUserSetting> {
      * @return
      */
     @Transactional(isolation = Isolation.READ_COMMITTED)
+    public SysUserSetting create(Long userId, String code, String data) {
+        SysUserSettingId id = new SysUserSettingId(userId, code);
+        SysUserSetting entity = getEntity(id);
+        if (CommonUtils.notEmpty(data) && null == entity) {
+            entity = new SysUserSetting(id, data, CommonUtils.now());
+            save(entity);
+            return entity;
+        }
+        return null;
+    }
+
+    /**
+     * @param userId
+     * @param code
+     * @param data
+     * @return
+     */
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public SysUserSetting getOrCreateOrUpdate(Long userId, String code, String data) {
         SysUserSettingId id = new SysUserSettingId(userId, code);
         SysUserSetting entity = getEntity(id);
@@ -33,7 +51,7 @@ public class SysUserSettingService extends BaseService<SysUserSetting> {
             if (null != entity) {
                 entity.setData(data);
                 entity.setUpdateDate(CommonUtils.now());
-            } else if (CommonUtils.notEmpty(data)) {
+            } else {
                 entity = new SysUserSetting(id, data, CommonUtils.now());
                 save(entity);
             }
