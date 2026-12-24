@@ -55,6 +55,8 @@ public class OtpController {
     private SysUserService service;
     @Resource
     private SysUserSettingService settingService;
+    @Resource
+    protected SafeConfigComponent safeConfigComponent;
 
     /**
      * @param site
@@ -104,15 +106,19 @@ public class OtpController {
     public String doRegister(@RequestAttribute SysSite site, @SessionAttribute SysUser otpadmin, String secret, String code,
             String returnUrl, HttpServletRequest request, RedirectAttributes model) {
         if (null != secret) {
-            TOTPGenerator totp = new TOTPGenerator.Builder(secret.getBytes()).build();
-            if (totp.verify(code)
-                    && null != settingService.create(otpadmin.getId(), SysUserSettingService.OPTSECRET_SETTINGS_CODE, secret)) {
-                Map<String, String> config = configDataComponent.getConfigData(site.getId(), SafeConfigComponent.CONFIG_CODE);
-                String safeReturnUrl = config.get(SafeConfigComponent.CONFIG_RETURN_URL);
-                if (ControllerUtils.isUnSafeUrl(returnUrl, site, safeReturnUrl, request.getContextPath())) {
-                    returnUrl = CommonUtils.joinString("../", CommonConstants.getDefaultPage());
+            SysUserSetting userSetting = settingService
+                    .getEntity(new SysUserSettingId(otpadmin.getId(), SysUserSettingService.OPTSECRET_SETTINGS_CODE));
+            if (safeConfigComponent.enableOtpLogin(site.getId()) && null == userSetting) {
+                TOTPGenerator totp = new TOTPGenerator.Builder(secret.getBytes()).build();
+                if (totp.verify(code)) {
+                    settingService.create(otpadmin.getId(), SysUserSettingService.OPTSECRET_SETTINGS_CODE, secret);
+                    Map<String, String> config = configDataComponent.getConfigData(site.getId(), SafeConfigComponent.CONFIG_CODE);
+                    String safeReturnUrl = config.get(SafeConfigComponent.CONFIG_RETURN_URL);
+                    if (ControllerUtils.isUnSafeUrl(returnUrl, site, safeReturnUrl, request.getContextPath())) {
+                        returnUrl = CommonUtils.joinString("../", CommonConstants.getDefaultPage());
+                    }
+                    return CommonUtils.joinString(UrlBasedViewResolver.REDIRECT_URL_PREFIX, returnUrl);
                 }
-                return CommonUtils.joinString(UrlBasedViewResolver.REDIRECT_URL_PREFIX, returnUrl);
             }
         }
         model.addAttribute("returnUrl", returnUrl);
