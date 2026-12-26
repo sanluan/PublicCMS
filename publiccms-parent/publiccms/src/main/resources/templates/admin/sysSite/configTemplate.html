@@ -21,7 +21,9 @@
     <dl class="nowrap">
         <dt><@t.page 'server_config.tomcat'/>:</dt>
         <dd><textarea class="code" mode="xml">
-        &lt;!-- this valve replaces the apparent client remote IP address and hostname and scheme for the request,When starting the CMS from the command line, add the -Dcms.initProto=false parameter,For example:java -jar -server -Dcms.initProto=false publiccms.war --&gt;
+        &lt;!-- this valve replaces the apparent client remote IP address and hostname and scheme for the request,
+        If the trusted origin IP is a public IP, please add the trusted IP ranges such as WAF origin 123.123.123.0/24, 234.234.234.0/24 : trustedProxies="123\.123\.123\.\d{1,3}|234\.234\.234\.\d{1,3}"
+        ,When starting the CMS from the command line, add the -Dcms.initProto=false parameter,For example:java -jar -server -Dcms.initProto=false publiccms.war --&gt;
         &lt;Valve className="org.apache.catalina.valves.RemoteIpValve" protocolHeader="X-Forwarded-Proto" portHeader="X-Forwarded-Port"/&gt;</textarea>
             <span class="info"><@t.page 'server_config.tomcat_description'/></span>
         </dd>
@@ -60,14 +62,9 @@ server {
     location <#if dynamicPath=sitePath&&dynamicPort=sitePort&&dynamicLocation=siteLocation>@cmsproxy<#else>${dynamicLocation?has_content?then('/'+dynamicLocation,'/')}</#if> {
         <#if dynamicPath!=sitePath||dynamicPort!=sitePort||dynamicLocation=siteLocation>client_max_body_size 100m;</#if>
         proxy_set_header Host $http_host;
-
-        # if not waf
-        proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Port $server_port;
-        # end if not waf
-
         proxy_set_header Sendfile X-Accel-Redirect;
         proxy_connect_timeout 5;
         proxy_send_timeout 30;
