@@ -60,6 +60,7 @@ public class ControllerUtils {
     }
 
     public static boolean isUnSafeUrl(String url, SysSite site, String safeReturnUrl, String contextPath) {
+        url = StringUtils.trim(url);
         if (CommonUtils.empty(url)) {
             return true;
         } else if (url.contains("\r") || url.contains("\n")) {
