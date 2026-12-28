@@ -76,7 +76,7 @@ public class CmsCategoryService extends BaseService<CmsCategory> {
      * @param attribute
      * @param categoryType
      * @param categoryParameters
-     * @return 
+     * @return
      */
     public CmsCategory saveTagAndAttribute(short siteId, String sitePath, CmsCategory entity, CmsCategory oldEntity, Long userId,
             CmsCategoryAttribute attribute, CmsCategoryType categoryType, CmsCategoryParameters categoryParameters) {
@@ -370,20 +370,24 @@ public class CmsCategoryService extends BaseService<CmsCategory> {
     private String getParentIds(short siteId, Integer parentId, boolean rebuild) {
         if (null != parentId) {
             CmsCategory parent = getEntity(parentId);
-            if (null == parent.getParentId()) {
-                if (rebuild) {
-                    parent.setParentId(null);
+            if (null != parent) {
+                if (null == parent.getParentId()) {
+                    if (rebuild) {
+                        parent.setParentId(null);
+                    }
+                    return String.valueOf(parentId);
+                } else {
+                    if (CommonUtils.empty(parent.getParentIds()) || rebuild) {
+                        parent.setParentIds(getParentIds(siteId, parent.getParentId(), rebuild));
+                    }
+                    StringBuilder parentIds = new StringBuilder();
+                    parentIds.append(parent.getParentIds());
+                    parentIds.append(Constants.COMMA);
+                    parentIds.append(parent.getId());
+                    return parentIds.toString();
                 }
-                return String.valueOf(parentId);
             } else {
-                if (CommonUtils.empty(parent.getParentIds()) || rebuild) {
-                    parent.setParentIds(getParentIds(siteId, parent.getParentId(), rebuild));
-                }
-                StringBuilder parentIds = new StringBuilder();
-                parentIds.append(parent.getParentIds());
-                parentIds.append(Constants.COMMA);
-                parentIds.append(parent.getId());
-                return parentIds.toString();
+                return null;
             }
         } else {
             return null;
