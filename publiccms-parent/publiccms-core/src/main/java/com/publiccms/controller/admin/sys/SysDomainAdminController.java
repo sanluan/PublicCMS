@@ -147,6 +147,7 @@ public class SysDomainAdminController {
      * @return view name
      */
     @RequestMapping("delete")
+    @Csrf
     public String delete(@RequestAttribute SysSite site, @SessionAttribute SysUser admin, String id, HttpServletRequest request,
             ModelMap model) {
         if (ControllerUtils.errorCustom("noright", !siteComponent.isMaster(site.getId()), model)) {
