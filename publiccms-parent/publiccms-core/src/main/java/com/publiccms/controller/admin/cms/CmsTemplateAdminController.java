@@ -334,7 +334,8 @@ public class CmsTemplateAdminController {
                         logOperateService.save(new LogOperate(site.getId(), admin.getId(), admin.getDeptId(),
                                 LogLoginService.CHANNEL_WEB_MANAGER, "import.site", RequestUtils.getIpAddress(request),
                                 CommonUtils.now(), file.getOriginalFilename()));
-                        return siteExchangeComponent.importData(site, admin.getId(), overwrite, "-site.zip", file, null, model);
+                        return siteExchangeComponent.importData(site, admin.getId(), overwrite, "-site.zip", file, null,
+                                model);
                     } else {
                         String filepath = siteComponent.getTemplateFilePath(site.getId(), shortFilepath);
                         CmsFileUtils.upload(file, filepath);
@@ -386,12 +387,13 @@ public class CmsTemplateAdminController {
 
     /**
      * @param site
+     * @param path 
      * @return response entity
      */
     @RequestMapping("export")
     @Csrf
-    public ResponseEntity<StreamingResponseBody> export(@RequestAttribute SysSite site) {
-        String filepath = siteComponent.getTemplateFilePath(site.getId(), Constants.SEPARATOR);
+    public ResponseEntity<StreamingResponseBody> export(@RequestAttribute SysSite site, String path) {
+        String filepath = siteComponent.getTemplateFilePath(site.getId(), path);
         DateFormat dateFormat = DateFormatUtils.getDateFormat(DateFormatUtils.DOWNLOAD_FORMAT_STRING);
         HttpHeaders headers = new HttpHeaders();
         headers.setContentDisposition(ContentDisposition.attachment()
@@ -455,21 +457,20 @@ public class CmsTemplateAdminController {
      * @param admin
      * @param overwrite
      * @param file
-     * @param fileName
      * @param request
      * @param model
      * @return view name
      */
     @RequestMapping("doImport")
     @Csrf
-    public String doImport(@RequestAttribute SysSite site, @SessionAttribute SysUser admin, MultipartFile file, String fileName,
+    public String doImport(@RequestAttribute SysSite site, @SessionAttribute SysUser admin, MultipartFile file, 
             boolean overwrite, HttpServletRequest request, ModelMap model) {
         if (null != file) {
             logOperateService
                     .save(new LogOperate(site.getId(), admin.getId(), admin.getDeptId(), LogLoginService.CHANNEL_WEB_MANAGER,
                             "import.site", RequestUtils.getIpAddress(request), CommonUtils.now(), file.getOriginalFilename()));
         }
-        return siteExchangeComponent.importData(site, admin.getId(), overwrite, "-site.zip", file, fileName, model);
+        return siteExchangeComponent.importData(site, admin.getId(), overwrite, "-site.zip", file, null, model);
     }
 
     /**
