@@ -12,6 +12,8 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.apache.commons.lang3.time.DateUtils;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -122,8 +124,7 @@ public class WebAuthnController {
     }
 
     @PostMapping("attestation/options")
-    @ResponseBody
-    public WebauthnCreateOption registerOptions(@SessionAttribute SysUser admin, HttpServletRequest request) {
+    public ResponseEntity<String> registerOptions(@SessionAttribute SysUser admin, HttpServletRequest request) {
         PublicKeyCredentialRpEntity rpEntity = new PublicKeyCredentialRpEntity(request.getServerName(), request.getServerName());
         PublicKeyCredentialUserEntity userEntity = new PublicKeyCredentialUserEntity(admin.getName().getBytes(), admin.getName(),
                 admin.getName());
@@ -131,9 +132,11 @@ public class WebAuthnController {
         AuthenticatorSelectionCriteria authenticatorSelectionCriteria = new AuthenticatorSelectionCriteria(
                 AuthenticatorAttachment.PLATFORM, true, ResidentKeyRequirement.PREFERRED, userVerificationRequirement);
         List<PublicKeyCredentialDescriptor> excludeCredentials = null;
-
-        return new WebauthnCreateOption(rpEntity, userEntity, new DefaultChallenge(admin.getName().getBytes()), pubKeyCredParams,
-                timeout, excludeCredentials, authenticatorSelectionCriteria, AttestationConveyancePreference.NONE, null);
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON)
+                .body(objectConverter.getJsonMapper()
+                        .writeValueAsString(new WebauthnCreateOption(rpEntity, userEntity,
+                                new DefaultChallenge(admin.getName().getBytes()), pubKeyCredParams, timeout, excludeCredentials,
+                                authenticatorSelectionCriteria, AttestationConveyancePreference.NONE, null)));
     }
 
     @PostMapping("attestation/result")
@@ -256,9 +259,8 @@ public class WebAuthnController {
                         LoginAdminController.addLoginStatus(user, authToken, request, response, expiryMinutes);
                         sysUserTokenService.save(new SysUserToken(authToken, site.getId(), user.getId(),
                                 LogLoginService.CHANNEL_WEB_MANAGER, now, DateUtils.addMinutes(now, expiryMinutes), ip));
-                        logLoginService.save(
-                                new LogLogin(site.getId(), webauthnuser, user.getId(), ip, LogLoginService.CHANNEL_WEB_MANAGER,
-                                        LogLoginService.METHOD_FINGERPRINT, true, now));
+                        logLoginService.save(new LogLogin(site.getId(), webauthnuser, user.getId(), ip,
+                                LogLoginService.CHANNEL_WEB_MANAGER, LogLoginService.METHOD_FINGERPRINT, true, now));
                         session.removeAttribute("webauthnuser");
 
                         if (0 < authenticationData.getAuthenticatorData().getSignCount() || 0 < credentialRecord.getCounter()) {
