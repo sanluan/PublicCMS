@@ -22,34 +22,26 @@ public class SysLockDao extends BaseDao<SysLock> {
 
     /**
      * @param itemTypes
-     * @param excludeItemTypes 
+     * @param excludeItemTypes
      * @return number of data deleted
      */
-    public List<Short> getSiteIdList(String[] itemTypes, String[] excludeItemTypes) {
-        if (CommonUtils.notEmpty(itemTypes) || CommonUtils.notEmpty(excludeItemTypes)) {
-            QueryHandler queryHandler = getQueryHandler("select bean.id.siteId from SysLock bean");
-            if (CommonUtils.notEmpty(itemTypes)) {
-                queryHandler.condition("bean.id.itemType in(:itemTypes)").setParameter("itemTypes", itemTypes);
-            }
-            if (CommonUtils.notEmpty(excludeItemTypes)) {
-                queryHandler.condition("bean.id.itemType not in(:excludeItemTypes)").setParameter("excludeItemTypes",
-                        excludeItemTypes);
-            }
-            queryHandler.group("bean.id.siteId");
-            return getList(queryHandler, Short.class);
-        }
-        return null;
+    public List<Short> getSiteIdList() {
+        QueryHandler queryHandler = getQueryHandler("select bean.id.siteId from SysLock bean");
+        queryHandler.group("bean.id.siteId");
+        return getList(queryHandler, Short.class);
     }
 
     /**
+     * @param siteId
      * @param itemTypes
      * @param excludeItemTypes
      * @param createDate
      * @return number of data deleted
      */
-    public int delete(String[] itemTypes, String[] excludeItemTypes, Date createDate) {
+    public int delete(short siteId, String[] itemTypes, String[] excludeItemTypes, Date createDate) {
         if ((CommonUtils.notEmpty(itemTypes) || CommonUtils.notEmpty(excludeItemTypes)) && null != createDate) {
             QueryHandler queryHandler = getQueryHandler("delete from SysLock bean");
+            queryHandler.condition("bean.id.siteId = :siteId").setParameter("siteId", siteId);
             if (CommonUtils.notEmpty(itemTypes)) {
                 queryHandler.condition("bean.id.itemType in(:itemTypes)").setParameter("itemTypes", itemTypes);
             }
