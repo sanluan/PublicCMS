@@ -25,50 +25,41 @@ import com.publiccms.logic.dao.sys.SysLockDao;
 public class SysLockService extends BaseService<SysLock> {
 
     /**
-     * @param itemTypes
-     * @param excludeItemTypes
      * @return list of site id
      */
-    public List<Short> getSiteIdListByItemTypes(String[] itemTypes, String[] excludeItemTypes) {
-        return dao.getSiteIdList(itemTypes, excludeItemTypes);
+    public List<Short> getSiteIdList() {
+        return dao.getSiteIdList();
     }
 
     /**
-     * @param itemType
-     * @param excludeItemTypes
-     * @return list of site id
-     */
-    public List<Short> getSiteIdList(String itemType, String[] excludeItemTypes) {
-        return dao.getSiteIdList(new String[] { itemType }, excludeItemTypes);
-    }
-
-    /**
+     * @param siteId
      * @param itemType
      * @param excludeItemTypes
      * @param createDate
      * @return number of data deleted
      */
-    public int delete(String itemType, String[] excludeItemTypes, Date createDate) {
-        return dao.delete(new String[] { itemType }, excludeItemTypes, createDate);
+    public int delete(short siteId, String itemType, String[] excludeItemTypes, Date createDate) {
+        return dao.delete(siteId, new String[] { itemType }, excludeItemTypes, createDate);
     }
 
     /**
+     * @param siteId
      * @param itemTypes
      * @param excludeItemTypes
      * @param createDate
      * @return number of data deleted
      */
-    public int deleteByItemTypes(String[] itemTypes, String[] excludeItemTypes, Date createDate) {
-        return dao.delete(itemTypes, excludeItemTypes, createDate);
+    public int deleteByItemTypes(short siteId, String[] itemTypes, String[] excludeItemTypes, Date createDate) {
+        return dao.delete(siteId, itemTypes, excludeItemTypes, createDate);
     }
 
     /**
      * @param id
-     * @param counter 
+     * @param counter
      * @return entity
      */
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public SysLock updateCount(Serializable id,int counter) {
+    public SysLock updateCount(Serializable id, int counter) {
         SysLock entity = getEntity(id);
         if (null != entity) {
             entity.setCount(entity.getCount() + counter);

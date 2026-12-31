@@ -437,47 +437,10 @@ public class LockComponent implements Config, SiteCache {
 
     @Override
     public void clear() {
-        Date now = CommonUtils.now();
-        List<Short> list1 = service.getSiteIdListByItemTypes(ITEM_TYPE_LOGINS, null);
-        if (CommonUtils.notEmpty(list1)) {
-            for (Short siteId : list1) {
-                int expriy = getExpriy(siteId, ITEM_TYPE_LOGIN);
-                service.deleteByItemTypes(ITEM_TYPE_LOGINS, null, DateUtils.addMinutes(now, -expriy));
-            }
-        }
-        List<Short> list2 = service.getSiteIdList(ITEM_TYPE_REGISTER, null);
-        if (CommonUtils.notEmpty(list2)) {
-            for (Short siteId : list2) {
-                int expriy = getExpriy(siteId, ITEM_TYPE_REGISTER);
-                service.delete(ITEM_TYPE_REGISTER, null, DateUtils.addMinutes(now, -expriy));
-            }
-        }
-        List<Short> list3 = service.getSiteIdList(null, SYSTEM_ITEM_TYPES);
-        if (CommonUtils.notEmpty(list3)) {
-            for (Short siteId : list3) {
-                int expriy = getExpriy(siteId, null);
-                service.delete(null, SYSTEM_ITEM_TYPES, DateUtils.addMinutes(now, -expriy));
-            }
-        }
-        List<Short> list4 = service.getSiteIdList(ITEM_TYPE_FILEUPLOAD, null);
-        if (CommonUtils.notEmpty(list4)) {
-            for (Short siteId : list4) {
-                int expriy = getExpriy(siteId, ITEM_TYPE_FILEUPLOAD);
-                service.delete(ITEM_TYPE_FILEUPLOAD, null, DateUtils.addMinutes(now, -expriy));
-            }
-        }
-        List<Short> list5 = service.getSiteIdList(ITEM_TYPE_CONTRIBUTE, null);
-        if (CommonUtils.notEmpty(list5)) {
-            for (Short siteId : list5) {
-                int expriy = getExpriy(siteId, ITEM_TYPE_CONTRIBUTE);
-                service.delete(ITEM_TYPE_CONTRIBUTE, null, DateUtils.addMinutes(now, -expriy));
-            }
-        }
-        List<Short> list6 = service.getSiteIdList(ITEM_TYPE_COMMENT, null);
-        if (CommonUtils.notEmpty(list6)) {
-            for (Short siteId : list6) {
-                int expriy = getExpriy(siteId, ITEM_TYPE_COMMENT);
-                service.delete(ITEM_TYPE_COMMENT, null, DateUtils.addMinutes(now, -expriy));
+        List<Short> list = service.getSiteIdList();
+        if (CommonUtils.notEmpty(list)) {
+            for (Short siteId : list) {
+                clear(siteId);
             }
         }
     }
@@ -486,16 +449,20 @@ public class LockComponent implements Config, SiteCache {
     public void clear(short siteId) {
         Date now = CommonUtils.now();
         int expriy = getExpriy(siteId, ITEM_TYPE_LOGIN);
-        service.deleteByItemTypes(ITEM_TYPE_LOGINS, null, DateUtils.addMinutes(now, -expriy));
+        service.deleteByItemTypes(siteId, ITEM_TYPE_LOGINS, null, DateUtils.addMinutes(now, -expriy));
         expriy = getExpriy(siteId, ITEM_TYPE_REGISTER);
-        service.delete(ITEM_TYPE_REGISTER, null, DateUtils.addMinutes(now, -expriy));
+        service.delete(siteId, ITEM_TYPE_REGISTER, null, DateUtils.addMinutes(now, -expriy));
         expriy = getExpriy(siteId, ITEM_TYPE_FILEUPLOAD);
-        service.delete(ITEM_TYPE_FILEUPLOAD, null, DateUtils.addMinutes(now, -expriy));
+        service.delete(siteId, ITEM_TYPE_FILEUPLOAD, null, DateUtils.addMinutes(now, -expriy));
         expriy = getExpriy(siteId, ITEM_TYPE_CONTRIBUTE);
-        service.delete(ITEM_TYPE_CONTRIBUTE, null, DateUtils.addMinutes(now, -expriy));
+        service.delete(siteId, ITEM_TYPE_CONTRIBUTE, null, DateUtils.addMinutes(now, -expriy));
         expriy = getExpriy(siteId, ITEM_TYPE_COMMENT);
-        service.delete(ITEM_TYPE_COMMENT, null, DateUtils.addMinutes(now, -expriy));
+        service.delete(siteId, ITEM_TYPE_COMMENT, null, DateUtils.addMinutes(now, -expriy));
+        expriy = getExpriy(siteId, ITEM_TYPE_IP_VOTE);
+        service.delete(siteId, ITEM_TYPE_IP_VOTE, null, DateUtils.addMinutes(now, -expriy));
+        expriy = getExpriy(siteId, ITEM_TYPE_IP_SURVEY);
+        service.delete(siteId, ITEM_TYPE_IP_SURVEY, null, DateUtils.addMinutes(now, -expriy));
         expriy = getExpriy(siteId, null);
-        service.delete(null, SYSTEM_ITEM_TYPES, DateUtils.addMinutes(now, -expriy));
+        service.delete(siteId, null, SYSTEM_ITEM_TYPES, DateUtils.addMinutes(now, -expriy));
     }
 }
